@@ -19,8 +19,15 @@ No account, build system, third-party dependencies, or server is required. The p
 ## Limits
 This is a raster screening tool, not a complete production preflight. Passing does not prove image sharpness or that artwork extends into the bleed. PDF and AI files, spot colours, ICC profiles, overprints, image compression artefacts and actual artwork content are not inspected. Animated files are checked by the decoded bitmap dimensions, not every frame. Large decoded images may exceed device resources even under the file-size limit. Use your printer's specifications and final inspection.
 
+## Version 0.2.0
+
+Preflight results and CSV now show the maximum native (uncropped) image width and height in millimetres at the specified target PPI. A 3000 × 1500 pixel file at 300 PPI supports 254 × 127 mm. This is a sizing reference, not proof of artwork quality or bleed content.
+
+
 ## Tests
 Run `node test.js` (Node 18+). The tests cover resolution and aspect calculations, boundaries, and CSV quoting. Actual file decoding and interface should also be checked manually in the target browser.
+
+The GitHub Actions workflow also runs the Node tests on push and pull requests (Node 22 and 24). Browser and device-specific checks remain manual.
 
 ## Contributing
 Report reproducible defects with sample dimensions and expected results. Please use synthetic or publicly licensed artwork when reporting problems. Small, focused improvements and regression tests are welcome.

@@ -13,4 +13,7 @@ assert.equal(test('csvCell("=1+1")'),JSON.stringify("'=1+1"));
 assert.equal(test('csvCell("a,b")'),'"a,b"');
 assert.equal(test('csvCell("a\\"b")'),'"a""b"');
 assert.throws(()=>test('inspectArtwork(0,1,1,1,0,300,2)'));
+assert.deepEqual(test('inspectArtwork(3000,1500,100,50,0,300,0).nativeSize'),[254,127]);
+assert.deepEqual(test('inspectArtwork(4000,6000,2000,3000,0,50,0).nativeSize'),[2032,3048]);
+assert.deepEqual(test('inspectArtwork(300,600,25.4,50.8,0,300,0).flags'),[]);
 console.log('Preflight calculation and CSV tests passed.');
