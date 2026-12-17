@@ -27,7 +27,7 @@ Preflight results and CSV now show the maximum native (uncropped) image width an
 ## Tests
 Run `node test.js` (Node 18+). The tests cover resolution and aspect calculations, boundaries, and CSV quoting. Actual file decoding and interface should also be checked manually in the target browser.
 
-The GitHub Actions workflow also runs the Node tests on push and pull requests (Node 22 and 24). Browser and device-specific checks remain manual.
+Browser and device-specific checks remain manual.
 
 ## Contributing
 Report reproducible defects with sample dimensions and expected results. Please use synthetic or publicly licensed artwork when reporting problems. Small, focused improvements and regression tests are welcome.
