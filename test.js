@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const script=fs.readFileSync(__dirname+'/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const ctx=vm.createContext({});vm.runInContext(script.slice(0,script.indexOf('const $=')),ctx);
+const test=expr=>JSON.parse(JSON.stringify(vm.runInContext(expr,ctx)));
+assert.deepEqual(test('requiredPixels(210,297,3,300)'),[2552,3579]);
+assert.equal(test('inspectArtwork(2552,3579,210,297,3,300,2).pass'),true);
+assert.equal(test('inspectArtwork(100,100,210,297,3,300,2).pass'),false);
+assert.deepEqual(test('inspectArtwork(100,100,25.4,25.4,0,300,0).flags'),['Low effective PPI']);
+assert.equal(test('inspectArtwork(300,600,25.4,50.8,0,300,0).pass'),true);
+assert.equal(test('inspectArtwork(600,600,25.4,50.8,0,300,0).pass'),false);
+assert.equal(test('csvCell("=1+1")'),JSON.stringify("'=1+1"));
+assert.equal(test('csvCell("a,b")'),'"a,b"');
+assert.equal(test('csvCell("a\\"b")'),'"a""b"');
+assert.throws(()=>test('inspectArtwork(0,1,1,1,0,300,2)'));
+console.log('Preflight calculation and CSV tests passed.');
